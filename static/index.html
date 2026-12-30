@@ -3,71 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brick — what a California block is worth</title>
+<title>Brick — move a slider, watch the block reprice</title>
 <link rel="stylesheet" href="/static/style.css?v=1">
 </head>
 <body>
-<header class="top">
-  <div class="mark"><span class="brick"></span><strong>Brick</strong><span class="sub" data-i="tagline">what a California block is worth</span></div>
-  <div class="lang"><button id="en" class="on">English</button><button id="ar">العربية</button></div>
-</header>
+<div class="shell">
 
-<main>
-  <section class="left">
-    <h1 data-i="h1">A block, priced from twelve numbers.</h1>
-    <p class="lede" data-i="lede">Every dot below is a census block group from the 1990 California census. Move the marker and the sliders: the model prices that block and shows the band it expects the real price to fall in.</p>
-
-    <div class="mapcard">
-      <svg viewBox="0 0 300 380" class="map" aria-hidden="true">
-        <path d="M62 20 L120 12 L150 26 L182 44 L206 74 L214 116 L206 160 L222 196 L236 236 L250 286 L262 340 L236 372 L196 366 L176 330 L150 300 L120 268 L92 232 L70 190 L52 140 L44 88 Z" fill="#EFE7DA" stroke="#C9BCA6" stroke-width="1.5"/>
-        <g id="dot"><circle r="7" fill="#B4482E"/><circle r="13" fill="#B4482E" opacity=".18"/></g>
-      </svg>
-      <div class="mapmeta">
-        <p class="cap" data-i="place">Where the block is</p>
-        <label class="sl"><span data-i="north">North to south</span><input type="range" id="lat" min="3250" max="4200" value="3650"><output id="latOut">36.5</output></label>
-        <label class="sl"><span data-i="east">West to east</span><input type="range" id="lon" min="-12440" max="-11430" value="-11960"><output id="lonOut">-119.6</output></label>
-        <label class="sl"><span data-i="coast">Coast</span>
-          <select id="ocean">
-            <option value="INLAND">inland</option>
-            <option value="<1H OCEAN">within an hour of the ocean</option>
-            <option value="NEAR OCEAN">near the ocean</option>
-            <option value="NEAR BAY">near the bay</option>
-            <option value="ISLAND">on an island</option>
-          </select>
-        </label>
-      </div>
+  <header class="top">
+    <div class="brand">
+      <span class="glyph" aria-hidden="true"></span>
+      <span class="wordmark">Brick</span>
+      <span class="divider" aria-hidden="true"></span>
+      <span class="tagline" data-i="tagline">what a California block is worth</span>
     </div>
-
-    <div class="sliders">
-      <label class="sl"><span data-i="income">Median income</span><input type="range" id="income" min="5" max="150" value="39"><output id="incomeOut">3.9</output></label>
-      <label class="sl"><span data-i="age">Median house age</span><input type="range" id="age" min="1" max="52" value="29"><output id="ageOut">29</output></label>
-      <label class="sl"><span data-i="rooms">Rooms per household</span><input type="range" id="rooms" min="20" max="120" value="54"><output id="roomsOut">5.4</output></label>
-      <label class="sl"><span data-i="people">People per household</span><input type="range" id="people" min="10" max="60" value="31"><output id="peopleOut">3.1</output></label>
+    <div class="seg lang" role="group" aria-label="Language">
+      <button type="button" id="en" class="on">English</button>
+      <button type="button" id="ar">العربية</button>
     </div>
+  </header>
+
+  <section class="intro">
+    <div>
+      <p class="eyebrow" data-i="eyebrow">California housing · 20,640 blocks</p>
+      <h1 data-i="title">Move a slider. Watch the block reprice.</h1>
+      <p class="lede" data-i="lede">No submit button. Every control on the left feeds the model straight away, so the estimate and its band redraw as you drag.</p>
+    </div>
+    <dl class="metrics">
+      <div><dt data-i="m1">average error</dt><dd>$29,626</dd></div>
+      <div><dt data-i="m2">R² on held-out blocks</dt><dd>0.847</dd></div>
+      <div><dt data-i="m3">band covers</dt><dd>71.2<span>%</span></dd></div>
+    </dl>
   </section>
 
-  <aside class="rail">
-    <div class="panel">
-      <p class="cap" data-i="estimate">The estimate</p>
-      <div class="big" dir="ltr"><i>$</i><span id="value">—</span></div>
-      <p class="range"><span id="low">—</span> <em data-i="to">to</em> <span id="high">—</span> <small data-i="band">80% band</small></p>
-      <div class="bar"><div class="fill" id="fill"></div><div class="tick" id="tick"></div></div>
-      <p class="vs" id="vs">&nbsp;</p>
+  <main class="work">
 
-      <div class="why">
-        <p class="cap" data-i="moves">What moves it</p>
-        <ul id="drivers"></ul>
+    <section class="controls">
+      <div class="card-head">
+        <div>
+          <h2 data-i="blocktitle">The block</h2>
+          <p data-i="blockhint">Five inputs, all live</p>
+        </div>
+        <div class="head-right">
+          <span class="geo-chip" id="geoOut">36.5°N · 119.6°W</span>
+          <button class="ghost-btn" id="reset" type="button" data-i="reset">Reset</button>
+        </div>
       </div>
 
-      <div class="facts">
-        <div><b id="fMae">—</b><span data-i="fmae">mean error on 4,128 held-out blocks</span></div>
-        <div><b id="fR2">—</b><span data-i="fr2">R squared on those blocks</span></div>
-        <div><b id="fCov">—</b><span data-i="fcov">of real prices fell inside the band</span></div>
+      <div class="ctrl">
+        <div class="ctrl-head">
+          <label data-i="ocean">Where it is</label>
+        </div>
+        <div class="chips" id="ocean"></div>
       </div>
-    </div>
-    <p class="fine" data-i="fine">Block-level medians, not a house. 4.7% of the records are capped at $500,001 in the source file, so the very top of the market is flattened here.</p>
-  </aside>
-</main>
+
+      <div class="ctrl">
+        <div class="ctrl-head">
+          <label for="income" data-i="income">Median household income</label>
+          <output id="incomeOut">3.9<span data-i="tenk">× $10k</span></output>
+        </div>
+        <input type="range" id="income" min="0.5" max="15" step="0.1" value="3.9">
+        <div class="scale"><span data-i="poor">low</span><span data-i="rich">high</span></div>
+      </div>
+
+      <div class="ctrl">
+        <div class="ctrl-head">
+          <label for="age" data-i="age">Median house age</label>
+          <output id="ageOut">29<span data-i="years">yrs</span></output>
+        </div>
+        <input type="range" id="age" min="1" max="52" step="1" value="29">
+      </div>
+
+      <div class="ctrl">
+        <div class="ctrl-head">
+          <label for="rooms" data-i="rooms">Rooms per household</label>
+          <output id="roomsOut">5.4</output>
+        </div>
+        <input type="range" id="rooms" min="2" max="10" step="0.1" value="5.4">
+      </div>
+
+      <div class="ctrl">
+        <div class="ctrl-head">
+          <label for="people" data-i="people">People per household</label>
+          <output id="peopleOut">3.1</output>
+        </div>
+        <input type="range" id="people" min="1" max="6" step="0.1" value="3.1">
+      </div>
+
+    </section>
+
+    <aside class="estimate" id="estimate">
+      <div class="est-head">
+        <p class="eyebrow" data-i="esteyebrow">Estimated value</p>
+        <span class="live" id="live"><i></i><span data-i="live">live</span></span>
+      </div>
+
+      <div class="price" id="price" data-loading="0">$206,855</div>
+
+      <div class="band">
+        <div class="band-track">
+          <div class="band-range" id="bandRange"></div>
+          <div class="band-mid" id="bandMid"></div>
+        </div>
+        <div class="band-legend">
+          <span id="lowLabel">$0</span>
+          <span class="band-note" data-i="bandnote">80% band</span>
+          <span id="highLabel">$0</span>
+        </div>
+      </div>
+
+      <div class="moves">
+        <p class="block-label" data-i="moves">What moves it</p>
+        <ul class="movers" id="movers"></ul>
+      </div>
+
+      <div class="est-stats">
+        <div><span class="stat-k" data-i="kband">80% band width</span><span class="stat-v" id="bandWidth">$0</span></div>
+        <div><span class="stat-k" data-i="kmiss">Typical miss</span><span class="stat-v">±$29,626</span></div>
+      </div>
+
+      <p class="fine" data-i="fine">Gradient boosted trees over twelve features, trained on 16,512 blocks and tested on 4,128 it never saw.</p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p data-i="footnote">Capped at $500,001 in the source file, 4.7% of rows. Those blocks read as ceiling, not estimate.</p>
+  </footer>
+</div>
 <script src="/static/app.js?v=1"></script>
 </body>
 </html>

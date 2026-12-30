@@ -1,104 +1,210 @@
 const T = {
   en: {
     tagline: 'what a California block is worth',
-    h1: 'A block, priced from twelve numbers.',
-    lede: 'Every dot below is a census block group from the 1990 California census. Move the marker and the sliders: the model prices that block and shows the band it expects the real price to fall in.',
-    place: 'Where the block is', north: 'North to south', east: 'West to east', coast: 'Coast',
-    income: 'Median income', age: 'Median house age', rooms: 'Rooms per household', people: 'People per household',
-    estimate: 'The estimate', to: 'to', band: '80% band',
+    eyebrow: 'California housing · 20,640 blocks',
+    title: 'Move a slider. Watch the block reprice.',
+    lede: 'No submit button. Every control on the left feeds the model straight away, so the estimate and its band redraw as you drag.',
+    m1: 'average error', m2: 'R² on held-out blocks', m3: 'band covers',
+    blocktitle: 'The block', blockhint: 'Five inputs, all live',
+    reset: 'Reset',
+    ocean: 'Where it is',
+    income: 'Median household income', tenk: '× $10k', poor: 'low', rich: 'high',
+    age: 'Median house age', years: 'yrs',
+    rooms: 'Rooms per household',
+    people: 'People per household',
+    where: 'Coordinates',
+    esteyebrow: 'Estimated value',
+    live: 'live',
+    bandnote: '80% band',
     moves: 'What moves it',
-    fmae: 'mean error on 4,128 held-out blocks', fr2: 'R squared on those blocks', fcov: 'of real prices fell inside the band',
-    flat: 'nothing here moves it more than a few hundred dollars',
-    fine: 'Block-level medians, not a house. 4.7% of the records are capped at $500,001 in the source file, so the very top of the market is flattened here.',
-    above: 'above', below: 'below', median: 'the state median block',
-    names: { median_income: 'median income', age: 'house age', rooms_per_household: 'rooms per household', people_per_household: 'people per household' },
-    dollars: (n) => '$' + n.toLocaleString('en-US')
+    fine: 'Gradient boosted trees over twelve features, trained on 16,512 blocks and tested on 4,128 it never saw.',
+    footnote: 'Capped at $500,001 in the source file, 4.7% of rows. Those blocks read as ceiling, not estimate.',
+    kband: '80% band width', kmiss: 'Typical miss',
+    same: 'typical block would give',
+    tags: { income_up: 'income +25%', rooms_up: 'rooms +20%', people_up: 'people +20%', age_up: 'age +10 years' },
+    oceanNames: {
+      '<1H OCEAN': '<1h to ocean', 'INLAND': 'inland', 'ISLAND': 'island',
+      'NEAR BAY': 'near the bay', 'NEAR OCEAN': 'near ocean'
+    },
+    driverNames: {
+      median_income: 'income', age: 'house age',
+      rooms_per_household: 'rooms per household', people_per_household: 'people per household'
+    }
   },
   ar: {
-    tagline: 'قيمة بلوك في كاليفورنيا',
-    h1: 'بلوك، بسعر من اثنا عشر رقمًا.',
-    lede: 'كل نقطة تحت دي بلوك إحصائي من تعداد كاليفورنيا ١٩٩٠. حرّك العلامة والشرائط: الموديل يسعّر البلوك ويوريك النطاق اللي متوقع السعر الحقيقي يقع فيه.',
-    place: 'مكان البلوك', north: 'من الشمال للجنوب', east: 'من الغرب للشرق', coast: 'الساحل',
-    income: 'متوسط الدخل', age: 'متوسط عمر البيت', rooms: 'غرف لكل أسرة', people: 'أفراد لكل أسرة',
-    estimate: 'التقدير', to: 'إلى', band: 'نطاق ٨٠٪',
-    moves: 'إيه اللي بيحرّكه',
-    fmae: 'متوسط الخطأ على ٤١٢٨ بلوك', fr2: 'معامل التحديد على نفس البلوكات', fcov: 'من الأسعار الحقيقية وقعت داخل النطاق',
-    flat: 'مفيش حاجة هنا بتحرّكه بأكثر من كام مية دولار',
-    fine: 'متوسطات على مستوى البلوك، مش بيت بعينه. ٤٫٧٪ من السجلات مسقوفة عند ٥٠٠٠٠١ دولار في الملف الأصلي، فقمة السوق مسطّحة هنا.',
-    above: 'أعلى من', below: 'أقل من', median: 'متوسط الولاية',
-    names: { median_income: 'متوسط الدخل', age: 'عمر البيت', rooms_per_household: 'غرف لكل أسرة', people_per_household: 'أفراد لكل أسرة' },
-    dollars: (n) => '$' + n.toLocaleString('en-US')
+    tagline: 'قيمة البلوك في كاليفورنيا',
+    eyebrow: 'إسكان كاليفورنيا · ٢٠٦٤٠ بلوك',
+    title: 'حرّك الشريط، والسعر يتغير.',
+    lede: 'مفيش زرار إرسال. كل عنصر تحكم على الشمال بيغذي الموديل على طول، فالتقدير ونطاقه بيتحركوا وانت بتسحب.',
+    m1: 'متوسط الخطأ', m2: 'معامل التحديد على بلوكات مش شافها', m3: 'تغطية النطاق',
+    blocktitle: 'البلوك', blockhint: 'خمسة مدخلات، كلها لايف',
+    reset: 'من الأول',
+    ocean: 'مكانه',
+    income: 'متوسط دخل الأسرة', tenk: '× ١٠ آلاف', poor: 'قليل', rich: 'عالي',
+    age: 'متوسط عمر البيت', years: 'سنة',
+    rooms: 'أوضة لكل أسرة',
+    people: 'أفراد لكل أسرة',
+    where: 'الإحداثيات',
+    esteyebrow: 'القيمة المتوقعة',
+    live: 'لايف',
+    bandnote: 'نطاق ٨٠٪',
+    moves: 'إيه اللي بيحرّك السعر',
+    fine: 'أشجار معززة على اتناشر خاصية، اتدربت على ١٦٥١٢ بلوك واتجربت على ٤١٢٨ مش شافتهم.',
+    footnote: 'محدد عند ٥٠٠٠٠١ دولار في الملف الأصلي، ٤.٧٪ من الصفوف. البلوكات دي بتقرا كسقف، مش تقدير.',
+    kband: 'عرض نطاق ٨٠٪', kmiss: 'الخطأ المعتاد',
+    same: 'البلوك العادي كان هيدّي',
+    tags: { income_up: 'الدخل +٢٥٪', rooms_up: 'الأوض +٢٠٪', people_up: 'الأفراد +٢٠٪', age_up: 'العمر +١٠ سنين' },
+    oceanNames: {
+      '<1H OCEAN': 'أقل من ساعة من البحر', 'INLAND': 'داخل البلد', 'ISLAND': 'جزيرة',
+      'NEAR BAY': 'قريب من الخليج', 'NEAR OCEAN': 'قريب من البحر'
+    },
+    driverNames: {
+      median_income: 'الدخل', age: 'عمر البيت',
+      rooms_per_household: 'الأوض لكل أسرة', people_per_household: 'الأفراد لكل أسرة'
+    }
   }
 };
 
-const state = { lang: 'en', lat: 36.5, lon: -119.6, ocean: 'INLAND', income: 3.9, age: 29, rooms: 5.4, people: 3.1, median: 179700 };
-const $ = (s) => document.querySelector(s);
+const state = {
+  lang: 'en',
+  ocean: 'INLAND',
+  income: 3.9, age: 29, rooms: 5.4, people: 3.1, lat: 36.5, lon: -119.6,
+  last: null,
+  busy: false,
+  timer: null
+};
 
-function paint() {
-  const t = T[state.lang];
+const d = () => T[state.lang];
+const $ = (id) => document.getElementById(id);
+const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+let oceanList = ['<1H OCEAN', 'INLAND', 'ISLAND', 'NEAR BAY', 'NEAR OCEAN'];
+
+function paintChrome() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-i]').forEach((el) => { const v = t[el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
-  $('#en').classList.toggle('on', state.lang === 'en');
-  $('#ar').classList.toggle('on', state.lang === 'ar');
-  render(last);
-}
-
-function dot() {
-  const x = ((state.lon + 124.4) / (114.3 + 124.4)) * 0;
-  const px = 44 + ((state.lon + 124.4) / 10.1) * 218;
-  const py = 20 + ((42.0 - state.lat) / 9.5) * 352;
-  const g = document.getElementById('dot');
-  g.setAttribute('transform', `translate(${px.toFixed(1)},${py.toFixed(1)})`);
-}
-
-let last = null;
-
-function render(d) {
-  const t = T[state.lang];
-  if (!d) return;
-  $('#value').textContent = d.value.toLocaleString('en-US');
-  $('#low').textContent = t.dollars(d.low);
-  $('#high').textContent = t.dollars(d.high);
-  const scale = Math.max(250000, Math.round((d.high * 1.25) / 50000) * 50000);
-  const pct = Math.min(100, Math.max(0, (100 * d.value) / scale));
-  $('#tick').style.left = `calc(${pct}% - 1.5px)`;
-  $('#fill').style.width = `${Math.min(100, (100 * (d.high - d.low)) / scale)}%`;
-  $('#fill').style.left = `${Math.min(100, (100 * d.low) / scale)}%`;
-  const diff = d.value - state.median;
-  $('#vs').textContent = `${t.dollars(Math.abs(diff))} ${diff >= 0 ? t.above : t.below} ${t.median}`;
-  $('#drivers').innerHTML = d.drivers.length
-    ? d.drivers.map((x) => `<li><span>${t.names[x.key] || x.key}</span><b>${x.delta > 0 ? '+' : '−'}${t.dollars(Math.abs(x.delta))}</b></li>`).join('')
-    : `<li class="flat"><span>${t.flat}</span><b>—</b></li>`;
-}
-
-async function price() {
-  const res = await fetch('/api/value', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ latitude: state.lat, longitude: state.lon, ocean: state.ocean, income: state.income, age: state.age, rooms: state.rooms, people: state.people })
+  document.querySelectorAll('[data-i]').forEach((el) => {
+    const k = el.dataset.i;
+    if (d()[k]) el.textContent = d()[k];
   });
-  last = await res.json();
-  render(last);
+  $('en').classList.toggle('on', state.lang === 'en');
+  $('ar').classList.toggle('on', state.lang === 'ar');
+  paintOcean();
+  paintOutputs();
+  if (state.last) paintEstimate(state.last);
 }
 
-async function meta() {
-  const res = await fetch('/api/meta');
-  const { results } = await res.json();
-  state.median = results.median_price;
-  $('#fMae').textContent = '$' + results.mae.toLocaleString('en-US');
-  $('#fR2').textContent = results.r2.toFixed(3);
-  $('#fCov').textContent = results.interval_coverage.toFixed(1) + '%';
-  price();
+function paintOcean() {
+  const box = $('ocean');
+  box.innerHTML = oceanList.map((o) =>
+    `<button type="button" data-o="${o}" class="${o === state.ocean ? 'on' : ''}">${d().oceanNames[o] || o}</button>`
+  ).join('');
+  box.querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.ocean = b.dataset.o;
+      paintOcean();
+      push();
+    });
+  });
 }
 
-$('#en').addEventListener('click', () => { state.lang = 'en'; paint(); });
-$('#ar').addEventListener('click', () => { state.lang = 'ar'; paint(); });
-$('#lat').addEventListener('input', (e) => { state.lat = Number(e.target.value) / 100; $('#latOut').textContent = state.lat.toFixed(1); dot(); price(); });
-$('#lon').addEventListener('input', (e) => { state.lon = Number(e.target.value) / 100; $('#lonOut').textContent = state.lon.toFixed(1); dot(); price(); });
-$('#ocean').addEventListener('change', (e) => { state.ocean = e.target.value; price(); });
-$('#income').addEventListener('input', (e) => { state.income = Number(e.target.value) / 10; $('#incomeOut').textContent = state.income.toFixed(1); price(); });
-$('#age').addEventListener('input', (e) => { state.age = Number(e.target.value); $('#ageOut').textContent = state.age; price(); });
-$('#rooms').addEventListener('input', (e) => { state.rooms = Number(e.target.value) / 10; $('#roomsOut').textContent = state.rooms.toFixed(1); price(); });
-$('#people').addEventListener('input', (e) => { state.people = Number(e.target.value) / 10; $('#peopleOut').textContent = state.people.toFixed(1); price(); });
+function paintOutputs() {
+  $('incomeOut').innerHTML = state.income.toFixed(1) + `<span data-i="tenk">${d().tenk}</span>`;
+  $('ageOut').innerHTML = Math.round(state.age) + `<span data-i="years">${d().years}</span>`;
+  $('roomsOut').textContent = state.rooms.toFixed(1);
+  $('peopleOut').textContent = state.people.toFixed(1);
+  const ns = state.lat >= 0 ? 'N' : 'S';
+  const ew = state.lon >= 0 ? 'E' : 'W';
+  $('geoOut').textContent = `${Math.abs(state.lat).toFixed(1)}°${ns} · ${Math.abs(state.lon).toFixed(1)}°${ew}`;
+}
 
-dot(); meta(); paint();
+function paintEstimate(data) {
+  $('price').textContent = money(data.value);
+
+  const span = Math.max(1, data.high - data.low);
+  const pad = span * 0.18;
+  const lo = data.low - pad;
+  const hi = data.high + pad;
+  const toPct = (v) => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100));
+
+  $('bandRange').style.left = toPct(data.low) + '%';
+  $('bandRange').style.width = Math.max(2, toPct(data.high) - toPct(data.low)) + '%';
+  $('bandMid').style.left = 'calc(' + toPct(data.value) + '% - 1px)';
+  $('lowLabel').textContent = money(data.low);
+  $('highLabel').textContent = money(data.high);
+  $('bandWidth').textContent = money(data.high - data.low);
+
+  const movers = (data.drivers || []).map((x) => {
+    const sign = x.delta > 0 ? 'up' : 'down';
+    const label = (x.delta > 0 ? '+' : '\u2212') + money(Math.abs(x.delta));
+    const tag = d().tags[x.tag] || '';
+    return `<li><span>${d().driverNames[x.key] || x.key} <em>${tag}</em></span><b class="${sign}">${label}</b></li>`;
+  }).join('');
+  $('movers').innerHTML = movers;
+}
+
+async function fetchValue() {
+  state.busy = true;
+  $('live').classList.add('busy');
+  $('price').classList.add('busy');
+  try {
+    const res = await fetch('/api/value', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ocean: state.ocean, income: state.income, age: state.age,
+        rooms: state.rooms, people: state.people,
+        latitude: state.lat, longitude: state.lon
+      })
+    });
+    state.last = await res.json();
+    paintEstimate(state.last);
+  } finally {
+    state.busy = false;
+    $('live').classList.remove('busy');
+    $('price').classList.remove('busy');
+  }
+}
+
+function push() {
+  clearTimeout(state.timer);
+  state.timer = setTimeout(fetchValue, 90);
+}
+
+function bind(id, key, fmt) {
+  const el = $(id);
+  el.addEventListener('input', () => {
+    state[key] = Number(el.value);
+    paintOutputs();
+    push();
+  });
+}
+
+bind('income', 'income');
+bind('age', 'age');
+bind('rooms', 'rooms');
+bind('people', 'people');
+
+$('reset').addEventListener('click', () => {
+  state.ocean = 'INLAND';
+  state.income = 3.9; state.age = 29; state.rooms = 5.4; state.people = 3.1;
+  state.lat = 36.5; state.lon = -119.6;
+  $('income').value = 3.9; $('age').value = 29; $('rooms').value = 5.4;
+  $('people').value = 3.1;
+  paintChrome();
+  push();
+});
+
+$('en').addEventListener('click', () => { state.lang = 'en'; paintChrome(); });
+$('ar').addEventListener('click', () => { state.lang = 'ar'; paintChrome(); });
+
+(async function boot() {
+  paintChrome();
+  try {
+    const res = await fetch('/api/meta');
+    const body = await res.json();
+    if (body.ocean && body.ocean.length) oceanList = body.ocean;
+  } catch (e) { /* keep the default list */ }
+  paintChrome();
+  fetchValue();
+})();
