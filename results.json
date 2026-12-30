@@ -1,0 +1,23 @@
+{
+  "rows": 20640,
+  "train_rows": 16512,
+  "test_rows": 4128,
+  "features": 12,
+  "mae": 29626,
+  "rmse": 45420,
+  "r2": 0.847,
+  "baseline_mae": 91606,
+  "median_price": 179700,
+  "mae_pct_of_median": 16.5,
+  "interval_coverage": 71.2,
+  "interval_width_median": 79450,
+  "capped_rows": 965,
+  "capped_pct": 4.7,
+  "ocean_counts": {
+    "<1H OCEAN": 9136,
+    "INLAND": 6551,
+    "NEAR OCEAN": 2658,
+    "NEAR BAY": 2290,
+    "ISLAND": 5
+  }
+}
