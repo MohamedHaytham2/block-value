@@ -6,12 +6,13 @@ switch that flips the page to RTL.
 
 ## What it does
 
-* Place a block on a rough California map, pick how far it is from the coast, and set the
-  median income, house age, rooms and people per household.
+* Set five inputs on one panel: how far the block is from the coast, median income, house
+  age, rooms per household and people per household. Nothing to submit: every control feeds
+  the model as you drag, and the price and its band redraw on the same frame.
 * Returns an estimate, an 80% band from two quantile models, and how far the block sits
   from the state median.
-* Names the one or two fields that move the estimate most, by re-running the model with
-  each field set to a typical block.
+* Ranks what moves the estimate, by re-running the model with each input nudged on its own
+  (income +25%, rooms +20%, people +20%, age +10 years) and reporting the signed change.
 * Prints the measured error, R squared and band coverage from the held-out blocks.
 
 ## How to run
@@ -55,7 +56,8 @@ which means it is a little too narrow and should be read as a rough range.
   the top of the market apart and the very expensive blocks are flattened.
 * The data is from the 1990 census. It is a modelling exercise, not a current valuation.
 * The band under-covers at 71.2% against a nominal 80%.
-* The map on the page is a rough locator drawn by hand, not a real projection.
+* The block's coordinates are fixed at 36.5N 119.6W and shown as a label, not something you
+  drag; the latitude and longitude still go to the model, they are just not controls.
 
 ## In plain language
 

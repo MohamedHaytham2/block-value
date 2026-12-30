@@ -62,19 +62,26 @@ def value_of(frame: pd.DataFrame) -> dict:
 
 
 def drivers(frame: pd.DataFrame, base: int) -> list[dict]:
-    """Move one field to the typical block and keep the biggest changes."""
+    """Push one field up at a time and report what the estimate does.
+
+    A sensitivity read, not an importance chart: each probe changes exactly one
+    number, everything else stays where the page has it.
+    """
+    row = frame.iloc[0]
+    probes = [
+        ("median_income", min(15.0, float(row["median_income"]) * 1.25), "income_up"),
+        ("rooms_per_household", min(10.0, float(row["rooms_per_household"]) * 1.2), "rooms_up"),
+        ("people_per_household", min(6.0, float(row["people_per_household"]) * 1.2), "people_up"),
+        ("age", min(52.0, float(row["age"]) + 10), "age_up"),
+    ]
     out = []
-    for key, typical in (("median_income", TYPICAL["median_income"]),
-                         ("age", TYPICAL["age"]),
-                         ("rooms_per_household", TYPICAL["rooms_per_household"]),
-                         ("people_per_household", TYPICAL["people_per_household"])):
+    for key, value, tag in probes:
         probe = frame.copy()
-        probe[key] = typical
+        probe[key] = value
         moved = int(round(float(MODEL.predict(probe)[0])))
-        out.append({"key": key, "delta": int(moved - base), "moved": moved})
+        out.append({"key": key, "tag": tag, "delta": int(moved - base), "moved": moved})
     out.sort(key=lambda d: -abs(d["delta"]))
-    strong = [d for d in out if abs(d["delta"]) >= 500]
-    return (strong or out)[:3]
+    return out[:3]
 
 
 class Brick(BaseHTTPRequestHandler):
